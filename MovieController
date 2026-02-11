@@ -1,0 +1,12 @@
+@GetMapping
+public Page<Movie> getMovies(
+    @RequestParam(required = false) Long genre,
+    @RequestParam(required = false) Integer year,
+    @RequestParam(required = false) Long actor,
+    Pageable pageable
+) {
+    if (genre != null) return movieService.findByGenre(genre, pageable);
+    if (year != null) return movieService.findByYear(year, pageable);
+    if (actor != null) return movieService.findByActor(actor, pageable);
+    return movieService.findAll(pageable);
+}
