@@ -1,0 +1,13 @@
+@Bean
+CommandLineRunner loadData(GenreRepository g, MovieRepository m, ActorRepository a) {
+    return args -> {
+        Genre action = g.save(new Genre("Action"));
+        Actor leo = a.save(new Actor("Leonardo DiCaprio", LocalDate.of(1974,11,11)));
+
+        Movie inception = new Movie("Inception", 2010, 148);
+        inception.getGenres().add(action);
+        inception.getActors().add(leo);
+
+        m.save(inception);
+    };
+}
