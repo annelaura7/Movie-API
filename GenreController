@@ -1,0 +1,25 @@
+@RestController
+@RequestMapping("/api/genres")
+public class GenreController {
+
+    private final GenreService genreService;
+
+    public GenreController(GenreService genreService) {
+        this.genreService = genreService;
+    }
+
+    @PostMapping
+    public ResponseEntity<Genre> create(@Valid @RequestBody Genre genre) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(genreService.create(genre));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(
+        @PathVariable Long id,
+        @RequestParam(defaultValue = "false") boolean force
+    ) {
+        genreService.delete(id, force);
+        return ResponseEntity.noContent().build();
+    }
+}
