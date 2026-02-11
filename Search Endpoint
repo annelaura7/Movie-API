@@ -1,0 +1,4 @@
+@GetMapping("/search")
+public List<Movie> search(@RequestParam String title) {
+    return movieService.searchByTitle(title);
+}
