@@ -1,0 +1,10 @@
+public interface MovieRepository extends JpaRepository<Movie, Long> {
+
+    Page<Movie> findByGenres_Id(Long genreId, Pageable pageable);
+
+    Page<Movie> findByReleaseYear(Integer releaseYear, Pageable pageable);
+
+    Page<Movie> findByActors_Id(Long actorId, Pageable pageable);
+
+    List<Movie> findByTitleContainingIgnoreCase(String title);
+}
