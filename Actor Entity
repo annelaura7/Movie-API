@@ -1,0 +1,19 @@
+@Entity
+@Table(name = "actors")
+public class Actor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank
+    private String name;
+
+    @NotNull
+    private LocalDate birthDate;
+
+    @ManyToMany(mappedBy = "actors")
+    private Set<Movie> movies = new HashSet<>();
+
+    // getters & setters
+}
