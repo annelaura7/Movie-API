@@ -1,0 +1,3 @@
+public interface ActorRepository extends JpaRepository<Actor, Long> {
+    List<Actor> findByNameContainingIgnoreCase(String name);
+}
